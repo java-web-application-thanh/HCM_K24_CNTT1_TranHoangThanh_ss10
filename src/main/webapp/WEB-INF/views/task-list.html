@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Task List</title>
+
+    <style>
+
+        table{
+            border-collapse: collapse;
+            width: 70%;
+        }
+
+        th, td{
+            border: 1px solid black;
+            padding: 10px;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<h2>Danh sách công việc</h2>
+
+<a th:href="@{/tasks/add}">
+    Thêm công việc
+</a>
+
+<br><br>
+
+<table>
+
+    <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Deadline</th>
+        <th>Priority</th>
+    </tr>
+
+    <tr th:each="task : ${tasks}">
+
+        <td th:text="${task.id}"></td>
+
+        <td th:text="${task.title}"></td>
+
+        <td th:text="${task.deadline}"></td>
+
+        <td th:text="${task.priority}"></td>
+
+    </tr>
+
+</table>
+
+</body>
+</html>
